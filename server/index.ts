@@ -4,6 +4,9 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 
 const app = express();
+
+// Health check for Railway
+app.get("/health", (_req, res) => res.json({ status: "ok" }));
 const httpServer = createServer(app);
 
 declare module "http" {
